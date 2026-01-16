@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pengolahan Data Dasar - Tujuan Pembelajaran Singkat</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #0f172a;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 85% 30%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(30, 41, 59, 0.4) 0%, transparent 20%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #e2e8f0;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+      padding: 20px 50px;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.8s ease-out;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8em;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo::before {
+      content: "{ }";
+      margin-right: 10px;
+      font-weight: 900;
+      color: #7dd3fc;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 1.05em;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .cta {
+      background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+    }
+
+    /* Main Content - Compact Version */
+    .compact-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      animation: fadeIn 1s ease-out;
+    }
+
+    .compact-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .compact-header h1 {
+      color: #7dd3fc;
+      font-size: 2.2em;
+      margin-bottom: 15px;
+    }
+
+    .compact-header .subtitle {
+      color: #93c5fd;
+      font-size: 1.1em;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Objectives List - Compact */
+    .compact-objectives {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border-left: 5px solid #0ea5e9;
+    }
+
+    .compact-objectives h2 {
+      color: #60a5fa;
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .compact-objectives h2::before {
+      content: "🎯";
+      font-size: 1.2em;
+    }
+
+    .compact-list {
+      list-style-type: none;
+    }
+
+    .compact-list li {
+      padding: 12px 0;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+      position: relative;
+      padding-left: 35px;
+      font-size: 1.1em;
+    }
+
+    .compact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .compact-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #0ea5e9;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    /* Outcomes Grid - Compact */
+    .compact-outcomes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .compact-outcome {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(59, 130, 246, 0.1));
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .compact-outcome:hover {
+      transform: translateY(-5px);
+      border-color: #0ea5e9;
+    }
+
+    .compact-outcome .icon {
+      font-size: 2em;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .compact-outcome h3 {
+      color: #7dd3fc;
+      font-size: 1.2em;
+      margin-bottom: 10px;
+    }
+
+    .compact-outcome p {
+      color: #cbd5e1;
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      margin-top: 40px;
+      padding: 25px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1));
+      border-radius: 15px;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      text-align: center;
+    }
+
+    .summary-box p {
+      color: #a7f3d0;
+      font-style: italic;
+      font-size: 1.1em;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #94a3b8;
+      margin-top: 50px;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      
+      .compact-container {
+        margin: 20px;
+        padding: 25px;
+      }
+      
+      .compact-header h1 {
+        font-size: 1.8em;
+      }
+      
+      .compact-outcomes {
+        grid-template-columns: 1fr;
+      }
+      
+      .compact-list li {
+        padding-left: 30px;
+        font-size: 1em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Pengolahan Data Dasar</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+      </ul>
+      <a href="materi.html" class="cta">Mulai Belajar</a>
+    </nav>
+  </header>
+  
+  <div class="compact-container">
+    <div class="compact-header">
+      <h1>Tujuan Pembelajaran Pengolahan Data Dasar</h1>
+      <p class="subtitle">Menguasai keterampilan dasar dalam mengelola, menganalisis, dan memvisualisasikan data untuk pengambilan keputusan yang efektif</p>
+    </div>
+    
+    <div class="compact-objectives">
+      <h2>Tujuan Pembelajaran</h2>
+      <ul class="compact-list">
+        <li>Memahami konsep dasar data dan informasi</li>
+        <li>Menguasai teknik pengumpulan dan pengolahan data</li>
+        <li>Mampu membersihkan dan mentransformasi data</li>
+        <li>Melakukan analisis data sederhana</li>
+        <li>Membuat visualisasi data yang efektif</li>
+        <li>Menerapkan prinsip etika dan keamanan data</li>
+        <li>Menggunakan tools dasar pengolahan data</li>
+      </ul>
+    </div>
+    
+    <div class="compact-objectives">
+      <h2>Kompetensi yang Dicapai</h2>
+      <div class="compact-outcomes">
+        <div class="compact-outcome">
+          <span class="icon">🔍</span>
+          <h3>Analisis Data</h3>
+          <p>Mampu menganalisis dan menginterpretasi data untuk mendapatkan insight</p>
+        </div>
+        
+        <div class="compact-outcome">
+          <span class="icon">🛠️</span>
+          <h3>Tool Mastery</h3>
+          <p>Menguasai tools pengolahan data seperti Excel dan Google Sheets</p>
+        </div>
+        
+        <div class="compact-outcome">
+          <span class="icon">📊</span>
+          <h3>Visualisasi</h3>
+          <p>Membuat chart dan grafik yang mudah dipahami</p>
+        </div>
+        
+        <div class="compact-outcome">
+          <span class="icon">🤝</span>
+          <h3>Kolaborasi</h3>
+          <p>Bekerja sama dalam tim untuk proyek pengolahan data</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="summary-box">
+      <p>"Data yang diolah dengan baik menjadi informasi yang berharga untuk pengambilan keputusan yang lebih baik."</p>
+    </div>
+  </div>
+  
+  <footer>
+    <p>&copy; 2025 - Pengolahan Data Dasar | Materi Informatika Modern</p>
+  </footer>
+</body>
+</html>

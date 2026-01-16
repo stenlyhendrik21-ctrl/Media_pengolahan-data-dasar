@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pengolahan Data Dasar - Materi Singkat</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #0f172a;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 85% 30%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(30, 41, 59, 0.4) 0%, transparent 20%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #e2e8f0;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+      padding: 20px 50px;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8em;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo::before {
+      content: "{ }";
+      margin-right: 10px;
+      font-weight: 900;
+      color: #7dd3fc;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 1.05em;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .cta {
+      background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+    }
+
+    /* Main Content - Material Section */
+    section#materi {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section#materi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #0ea5e9, #3b82f6, #8b5cf6);
+      z-index: 1;
+    }
+
+    h1 {
+      color: #7dd3fc;
+      font-size: 2.5em;
+      margin-bottom: 25px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #0ea5e9, transparent);
+    }
+
+    h2 {
+      color: #60a5fa;
+      font-size: 1.8em;
+      margin: 35px 0 15px;
+      padding-left: 15px;
+      border-left: 4px solid #0ea5e9;
+    }
+
+    p {
+      font-size: 1.15em;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      color: #cbd5e1;
+    }
+
+    p.lead {
+      font-size: 1.3em;
+      text-align: center;
+      color: #93c5fd;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: rgba(14, 165, 233, 0.1);
+      border-radius: 10px;
+      border-left: 5px solid #0ea5e9;
+    }
+
+    /* Material Cards */
+    .material-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #0ea5e9;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.2);
+    }
+
+    .card-icon {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .card h3 {
+      color: #7dd3fc;
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .card ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      padding: 8px 0;
+      color: #cbd5e1;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .card li:last-child {
+      border-bottom: none;
+    }
+
+    .card li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #0ea5e9;
+      font-weight: bold;
+    }
+
+    /* Definition Box */
+    .definition-box {
+      margin: 40px 0;
+      padding: 25px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(59, 130, 246, 0.1));
+      border-radius: 15px;
+      border-left: 5px solid #10b981;
+    }
+
+    .definition-box h3 {
+      color: #10b981;
+      font-size: 1.6em;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .definition-box h3::before {
+      content: "💡";
+    }
+
+    /* Process Steps */
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px;
+      background: rgba(30, 41, 59, 0.6);
+      border-radius: 12px;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .step-number {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    .step-content h4 {
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    /* Tools Section */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .tool-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .tool-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .tool-icon {
+      font-size: 2em;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .tool-item h4 {
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    /* Key Takeaways */
+    .key-takeaways {
+      margin: 50px 0;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+      border-radius: 15px;
+      border-left: 5px solid #8b5cf6;
+    }
+
+    .key-takeaways h3 {
+      color: #8b5cf6;
+      font-size: 1.6em;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .takeaway-item {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .takeaway-item .emoji {
+      font-size: 2em;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    /* Book Link */
+    .book-link {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .book-link a {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 15px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1em;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .book-link a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #94a3b8;
+      margin-top: 50px;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      section#materi {
+        margin: 30px 20px;
+        padding: 30px;
+      }
+      
+      h1 {
+        font-size: 2em;
+      }
+      
+      .material-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      
+      h1 {
+        font-size: 1.8em;
+      }
+      
+      .step {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .step-number {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Pengolahan Data Dasar</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="tugas.html" class="cta">Kerjakan Tugas</a>
+    </nav>
+  </header>
+  
+  <section id="materi">
+    <h1>Materi Singkat Pengolahan Data Dasar</h1>
+    
+    <p class="lead">Pengolahan data adalah proses mengubah data mentah menjadi informasi yang bermakna melalui serangkaian operasi sistematis untuk mendukung pengambilan keputusan.</p>
+    
+    <!-- Definisi Penting -->
+    <div class="definition-box">
+      <h3>Data vs Informasi</h3>
+      <p><strong>Data</strong> adalah fakta mentah yang belum diolah (angka, teks, simbol). <strong>Informasi</strong> adalah data yang telah diolah, diorganisir, dan diberi konteks sehingga memiliki makna dan dapat digunakan untuk pengambilan keputusan.</p>
+    </div>
+    
+    <!-- Jenis-Jenis Data -->
+    <h2>📊 Jenis-Jenis Data</h2>
+    <div class="material-cards">
+      <div class="card">
+        <span class="card-icon">🔢</span>
+        <h3>Data Kuantitatif</h3>
+        <ul>
+          <li>Data berupa angka/numerik</li>
+          <li>Contoh: umur, berat badan, nilai ujian</li>
+          <li><strong>Diskrit:</strong> Dapat dihitung (jumlah siswa)</li>
+          <li><strong>Kontinu:</strong> Dapat diukur (tinggi badan)</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <span class="card-icon">🏷️</span>
+        <h3>Data Kualitatif</h3>
+        <ul>
+          <li>Data berupa kategori/deskripsi</li>
+          <li>Contoh: jenis kelamin, warna, rasa</li>
+          <li><strong>Nominal:</strong> Tanpa urutan (merah, biru)</li>
+          <li><strong>Ordinal:</strong> Ada urutan (baik, cukup, kurang)</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <span class="card-icon">📁</span>
+        <h3>Struktur Data</h3>
+        <ul>
+          <li><strong>Tersruktur:</strong> Data dalam tabel (Excel)</li>
+          <li><strong>Semi-terstruktur:</strong> JSON, XML</li>
+          <li><strong>Tidak terstruktur:</strong> Teks, gambar, video</li>
+          <li><strong>Big Data:</strong> Volume, kecepatan, variasi</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Proses Pengolahan Data -->
+    <h2>🔄 Proses Pengolahan Data</h2>
+    
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h4>Pengumpulan Data</h4>
+          <p>Mengumpulkan data dari berbagai sumber seperti survei, database, sensor, atau web scraping.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h4>Pembersihan Data</h4>
+          <p>Membersihkan data dari duplikat, kesalahan, dan nilai kosong (missing values).</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h4>Transformasi Data</h4>
+          <p>Mengubah format data, normalisasi, dan pengelompokan untuk analisis.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h4>Analisis Data</h4>
+          <p>Menganalisis data menggunakan statistik deskriptif dan metode analisis lainnya.</p>
+        </div>
+      </div>
+      
+      <div class="step">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <h4>Visualisasi & Pelaporan</h4>
+          <p>Menyajikan hasil dalam bentuk grafik, chart, dan laporan yang mudah dipahami.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Teknik Analisis Dasar -->
+    <h2>📈 Teknik Analisis Data Dasar</h2>
+    
+    <div class="material-cards">
+      <div class="card">
+        <span class="card-icon">📊</span>
+        <h3>Statistik Deskriptif</h3>
+        <ul>
+          <li><strong>Mean:</strong> Rata-rata nilai</li>
+          <li><strong>Median:</strong> Nilai tengah setelah diurutkan</li>
+          <li><strong>Mode:</strong> Nilai yang paling sering muncul</li>
+          <li><strong>Range:</strong> Selisih nilai tertinggi dan terendah</li>
+          <li><strong>Standard Deviasi:</strong> Sebaran data dari rata-rata</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <span class="card-icon">🔍</span>
+        <h3>Analisis Data</h3>
+        <ul>
+          <li><strong>Filtering:</strong> Menyaring data tertentu</li>
+          <li><strong>Sorting:</strong> Mengurutkan data</li>
+          <li><strong>Grouping:</strong> Mengelompokkan data</li>
+          <li><strong>Aggregation:</strong> Ringkasan data (sum, count)</li>
+          <li><strong>Trend Analysis:</strong> Analisis pola perubahan</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Alat Pengolahan Data -->
+    <h2>🛠️ Alat Pengolahan Data</h2>
+    
+    <div class="tools-grid">
+      <div class="tool-item">
+        <span class="tool-icon">📈</span>
+        <h4>Microsoft Excel</h4>
+        <p>Spreadsheet untuk analisis data dasar dengan rumus dan grafik</p>
+      </div>
+      
+      <div class="tool-item">
+        <span class="tool-icon">📊</span>
+        <h4>Google Sheets</h4>
+        <p>Spreadsheet online dengan kolaborasi real-time</p>
+      </div>
+      
+      <div class="tool-item">
+        <span class="tool-icon">🐍</span>
+        <h4>Python + Pandas</h4>
+        <p>Pemrograman untuk analisis data yang lebih kompleks</p>
+      </div>
+      
+      <div class="tool-item">
+        <span class="tool-icon">📋</span>
+        <h4>Tableau Public</h4>
+        <p>Visualisasi data interaktif yang mudah digunakan</p>
+      </div>
+    </div>
+    
+    <!-- Contoh Praktis -->
+    <h2>💡 Contoh Penerapan</h2>
+    
+    <div class="material-cards">
+      <div class="card">
+        <span class="card-icon">🏪</span>
+        <h3>Analisis Penjualan Toko</h3>
+        <ul>
+          <li>Data: Penjualan harian selama 1 bulan</li>
+          <li>Analisis: Rata-rata penjualan per hari</li>
+          <li>Visualisasi: Grafik garis tren penjualan</li>
+          <li>Insight: Hari dengan penjualan tertinggi</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <span class="card-icon">📱</span>
+        <h3>Survey Kepuasan Pelanggan</h3>
+        <ul>
+          <li>Data: Skor 1-5 dari 100 responden</li>
+          <li>Analisis: Persentase kepuasan per kategori</li>
+          <li>Visualisasi: Diagram batang per aspek</li>
+          <li>Insight: Area yang perlu diperbaiki</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- Key Takeaways -->
+    <div class="key-takeaways">
+      <h3>🔑 Poin-Poin Penting</h3>
+      <div class="takeaways-grid">
+        <div class="takeaway-item">
+          <span class="emoji">🎯</span>
+          <h4>Data Bersih</h4>
+          <p>Analisis yang baik dimulai dari data yang bersih</p>
+        </div>
+        
+        <div class="takeaway-item">
+          <span class="emoji">📊</span>
+          <h4>Visualisasi Efektif</h4>
+          <p>Grafik yang baik membantu memahami data dengan cepat</p>
+        </div>
+        
+        <div class="takeaway-item">
+          <span class="emoji">🤔</span>
+          <h4>Pertanyaan Tepat</h4>
+          <p>Tentukan pertanyaan sebelum mulai analisis</p>
+        </div>
+        
+        <div class="takeaway-item">
+          <span class="emoji">📝</span>
+          <h4>Dokumentasi</h4>
+          <p>Dokumentasikan proses dan asumsi analisis</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Book Link -->
+    <div class="book-link">
+      <a href="https://repository.bsi.ac.id/repo/files/353584/download/Buku-Microsoft-Offfice.pdf" target="_blank">
+        📚 Baca Materi Lengkap di Sini
+      </a>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 - Pengolahan Data Dasar | Materi Informatika Modern</p>
+    <p>Materi dirancang untuk pembelajaran efektif dan aplikasi praktis</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pengolahan Data Dasar - Tugas</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #0f172a;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 85% 30%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(30, 41, 59, 0.4) 0%, transparent 20%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #e2e8f0;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+      padding: 20px 50px;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8em;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo::before {
+      content: "{ }";
+      margin-right: 10px;
+      font-weight: 900;
+      color: #7dd3fc;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 1.05em;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    .cta {
+      background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+    }
+
+    /* Main Content - Tasks Section */
+    section#tugas {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 40px;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    section#tugas::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #10b981, #0ea5e9, #3b82f6);
+      z-index: 1;
+    }
+
+    h1 {
+      color: #7dd3fc;
+      font-size: 2.5em;
+      margin-bottom: 25px;
+      text-align: center;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #0ea5e9, transparent);
+    }
+
+    p.instruction {
+      font-size: 1.2em;
+      text-align: center;
+      color: #93c5fd;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: rgba(14, 165, 233, 0.1);
+      border-radius: 10px;
+      border-left: 5px solid #10b981;
+    }
+
+    /* Task Cards */
+    .task-container {
+      display: grid;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .task-card {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 15px;
+      padding: 30px;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+      border-color: #0ea5e9;
+      box-shadow: 0 10px 30px rgba(14, 165, 233, 0.2);
+    }
+
+    .task-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #0ea5e9, #3b82f6);
+    }
+
+    .task-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .task-icon {
+      font-size: 2em;
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .task-header h2 {
+      color: #7dd3fc;
+      font-size: 1.6em;
+      margin: 0;
+    }
+
+    .difficulty {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+      margin-left: 15px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+
+    .difficulty.medium {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+    }
+
+    .difficulty.hard {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+    }
+
+    .task-description {
+      color: #cbd5e1;
+      font-size: 1.1em;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .task-objectives {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+
+    .task-objectives h3 {
+      color: #60a5fa;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .task-objectives h3::before {
+      content: "🎯";
+    }
+
+    .task-objectives ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .task-objectives li {
+      padding: 8px 0;
+      color: #cbd5e1;
+      position: relative;
+      padding-left: 25px;
+      border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    }
+
+    .task-objectives li:last-child {
+      border-bottom: none;
+    }
+
+    .task-objectives li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    .task-actions {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    .task-actions h4 {
+      color: #7dd3fc;
+      margin-bottom: 15px;
+      font-size: 1.2em;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 15px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 1em;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+    }
+
+    textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .upload-section {
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .file-label {
+      padding: 10px 20px;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 8px;
+      color: #60a5fa;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .file-label:hover {
+      background: rgba(59, 130, 246, 0.3);
+    }
+
+    .file-label::before {
+      content: "📎";
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .submit-btn {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .submit-btn::after {
+      content: "🚀";
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+      background: linear-gradient(90deg, #0da271 0%, #047857 100%);
+    }
+
+    /* Completion Message */
+    .completion-message {
+      text-align: center;
+      margin-top: 50px;
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+      border-radius: 15px;
+      border-left: 5px solid #8b5cf6;
+    }
+
+    .completion-message h3 {
+      color: #8b5cf6;
+      font-size: 1.8em;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #94a3b8;
+      margin-top: 50px;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      section#tugas {
+        margin: 30px 20px;
+        padding: 30px;
+      }
+      
+      h1 {
+        font-size: 2em;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      
+      .task-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      
+      .task-header h2 {
+        font-size: 1.4em;
+      }
+      
+      textarea {
+        min-height: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Pengolahan Data Dasar</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="tujuan.html">Tujuan</a></li>
+        <li><a href="materi.html">Materi</a></li>
+        <li><a href="tugas.html">Tugas</a></li>
+        <li><a href="kuis.html">Kuis</a></li>
+        <li><a href="kesimpulan.html">Kesimpulan</a></li>
+      </ul>
+      <a href="kuis.html" class="cta">Coba Kuis</a>
+    </nav>
+  </header>
+  
+  <section id="tugas">
+    <h1>Tugas Pengolahan Data Dasar</h1>
+    
+    <p class="instruction">
+      Kerjakan tugas berikut untuk menguji pemahaman Anda tentang pengolahan data dasar. 
+      Gunakan Excel, Google Sheets, atau tools lainnya yang telah dipelajari. 
+      Jawaban dapat dikirimkan dalam bentuk file atau deskripsi langkah-langkah.
+    </p>
+    
+    <!-- Task 1 -->
+    <div class="task-container">
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-icon">🔢</div>
+          <div>
+            <h2>Tugas 1: Klasifikasi dan Pengumpulan Data <span class="difficulty">Mudah</span></h2>
+          </div>
+        </div>
+        
+        <div class="task-description">
+          <p>Kumpulkan data tentang 10 teman sekelas Anda dengan informasi: Nama, Jenis Kelamin, Umur, Tinggi Badan (cm), dan Nilai Matematika terakhir (0-100).</p>
+        </div>
+        
+        <div class="task-objectives">
+          <h3>Tujuan Pembelajaran:</h3>
+          <ul>
+            <li>Mengidentifikasi jenis data (kualitatif vs kuantitatif)</li>
+            <li>Mengumpulkan data primer secara sistematis</li>
+            <li>Membuat struktur data yang terorganisir</li>
+            <li>Membedakan data diskrit dan kontinu</li>
+          </ul>
+        </div>
+        
+        <div class="task-actions">
+          <h4>Jawaban Anda:</h4>
+          <textarea placeholder="Deskripsikan metode pengumpulan data dan klasifikasi jenis data yang Anda temukan..."></textarea>
+          
+          <div class="upload-section">
+            <label class="file-label">
+              Upload File Data
+              <input type="file" accept=".xlsx,.xls,.csv,.pdf">
+            </label>
+            <span style="color: #94a3b8; font-size: 0.9em;">(Excel, CSV, atau PDF)</span>
+          </div>
+          
+          <button class="submit-btn">Kirim Jawaban</button>
+        </div>
+      </div>
+      
+      <!-- Task 2 -->
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-icon">🧹</div>
+          <div>
+            <h2>Tugas 2: Pembersihan dan Transformasi Data <span class="difficulty">Sedang</span></h2>
+          </div>
+        </div>
+        
+        <div class="task-description">
+          <p>Diberikan dataset penjualan toko buku dengan beberapa masalah: data duplikat, nilai kosong, format tidak konsisten, dan outlier. Bersihkan dataset dan buat laporan tentang masalah yang ditemukan.</p>
+        </div>
+        
+        <div class="task-objectives">
+          <h3>Tujuan Pembelajaran:</h3>
+          <ul>
+            <li>Mengidentifikasi dan menghapus data duplikat</li>
+            <li>Menangani missing values (nilai kosong)</li>
+            <li>Menyeragamkan format data</li>
+            <li>Mendeteksi dan menangani outlier</li>
+          </ul>
+        </div>
+        
+        <div class="task-actions">
+          <h4>Dataset Awal:</h4>
+          <textarea placeholder="1. Buku A, Penulis X, Rp.50.000, 10 terjual
+2. Buku B, Penulis Y, Rp75.000, 
+3. Buku A, Penulis X, Rp.50.000, 10 terjual
+4. Buku C, Penulis Z, Rp120000, 5 terjual
+5. , Penulis W, Rp.30.000, 25 terjual
+6. Buku D, Penulis V, Rp.20.000, 150 terjual (outlier?)
+..."></textarea>
+          
+          <h4>Langkah Pembersihan:</h4>
+          <textarea placeholder="Deskripsikan langkah-langkah pembersihan yang Anda lakukan..."></textarea>
+          
+          <div class="upload-section">
+            <label class="file-label">
+              Upload File Hasil
+              <input type="file" accept=".xlsx,.xls,.csv">
+            </label>
+          </div>
+          
+          <button class="submit-btn">Kirim Jawaban</button>
+        </div>
+      </div>
+      
+      <!-- Task 3 -->
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-icon">📊</div>
+          <div>
+            <h2>Tugas 3: Analisis Statistik Deskriptif <span class="difficulty">Sedang</span></h2>
+          </div>
+        </div>
+        
+        <div class="task-description">
+          <p>Analisis data nilai ujian 20 siswa (skala 0-100). Hitung mean, median, mode, range, dan buat kesimpulan tentang distribusi nilai.</p>
+        </div>
+        
+        <div class="task-objectives">
+          <h3>Tujuan Pembelajaran:</h3>
+          <ul>
+            <li>Menghitung ukuran pemusatan data (mean, median, mode)</li>
+            <li>Menghitung ukuran penyebaran data (range)</li>
+            <li>Menginterpretasi hasil analisis statistik</li>
+            <li>Membuat kesimpulan berdasarkan data</li>
+          </ul>
+        </div>
+        
+        <div class="task-actions">
+          <h4>Data Nilai Ujian:</h4>
+          <textarea placeholder="78, 85, 92, 67, 74, 88, 95, 81, 79, 90, 72, 84, 91, 68, 77, 83, 89, 76, 82, 87"></textarea>
+          
+          <h4>Hasil Analisis dan Interpretasi:</h4>
+          <textarea placeholder="1. Mean (Rata-rata): [hitung]
+2. Median (Nilai Tengah): [hitung]
+3. Mode (Nilai Paling Sering Muncul): [hitung]
+4. Range (Rentang): [hitung]
+5. Interpretasi: ..."></textarea>
+          
+          <div class="upload-section">
+            <label class="file-label">
+              Upload Perhitungan
+              <input type="file" accept=".xlsx,.xls,.pdf">
+            </label>
+          </div>
+          
+          <button class="submit-btn">Kirim Jawaban</button>
+        </div>
+      </div>
+      
+      <!-- Task 4 -->
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-icon">📈</div>
+          <div>
+            <h2>Tugas 4: Visualisasi Data <span class="difficulty">Mudah-Sedang</span></h2>
+          </div>
+        </div>
+        
+        <div class="task-description">
+          <p>Buat visualisasi data dari penjualan produk selama 6 bulan terakhir. Pilih jenis grafik yang tepat dan berikan penjelasan mengapa grafik tersebut efektif.</p>
+        </div>
+        
+        <div class="task-objectives">
+          <h3>Tujuan Pembelajaran:</h3>
+          <ul>
+            <li>Memilih jenis visualisasi yang tepat</li>
+            <li>Membuat grafik yang informatif dan mudah dipahami</li>
+            <li>Memberikan insight dari visualisasi data</li>
+            <li>Membedakan penggunaan grafik batang, garis, dan pie</li>
+          </ul>
+        </div>
+        
+        <div class="task-actions">
+          <h4>Data Penjualan (dalam juta rupiah):</h4>
+          <textarea placeholder="Januari: 45, Februari: 52, Maret: 48, April: 60, Mei: 55, Juni: 58"></textarea>
+          
+          <h4>Deskripsi Visualisasi:</h4>
+          <textarea placeholder="1. Jenis grafik yang dipilih: [Jelaskan]
+2. Alasan pemilihan: [Jelaskan]
+3. Insight yang didapat: [Jelaskan]
+4. Rekomendasi berdasarkan data: [Jelaskan]"></textarea>
+          
+          <div class="upload-section">
+            <label class="file-label">
+              Upload File Grafik
+              <input type="file" accept=".xlsx,.xls,.png,.jpg,.pdf">
+            </label>
+          </div>
+          
+          <button class="submit-btn">Kirim Jawaban</button>
+        </div>
+      </div>
+      
+      <!-- Task 5 -->
+      <div class="task-card">
+        <div class="task-header">
+          <div class="task-icon">🤔</div>
+          <div>
+            <h2>Tugas 5: Studi Kasus - Pengambilan Keputusan <span class="difficulty">Sulit</span></h2>
+          </div>
+        </div>
+        
+        <div class="task-description">
+          <p>Analisis data penjualan produk di dua cabang toko. Berdasarkan analisis data, berikan rekomendasi strategi bisnis untuk meningkatkan penjualan.</p>
+        </div>
+        
+        <div class="task-objectives">
+          <h3>Tujuan Pembelajaran:</h3>
+          <ul>
+            <li>Menganalisis data dari multiple sources</li>
+            <li>Membandingkan performa dengan metrik yang tepat</li>
+            <li>Memberikan rekomendasi berbasis data</li>
+            <li>Membuat laporan analisis yang komprehensif</li>
+          </ul>
+        </div>
+        
+        <div class="task-actions">
+          <h4>Data Cabang A & B:</h4>
+          <textarea placeholder="Produk | Cabang A | Cabang B
+Buku     | 200 unit | 150 unit
+Alat Tulis | 350 unit | 400 unit
+Elektronik | 50 unit | 80 unit
+Olahraga | 120 unit | 180 unit"></textarea>
+          
+          <h4>Analisis dan Rekomendasi:</h4>
+          <textarea placeholder="1. Analisis Performa: [Jelaskan]
+2. Produk Terbaik: [Jelaskan]
+3. Area Perbaikan: [Jelaskan]
+4. Rekomendasi Strategi: [Jelaskan]
+5. Metrik Pengukuran Keberhasilan: [Jelaskan]"></textarea>
+          
+          <div class="upload-section">
+            <label class="file-label">
+              Upload Laporan Lengkap
+              <input type="file" accept=".pdf,.docx,.xlsx">
+            </label>
+          </div>
+          
+          <button class="submit-btn">Kirim Jawaban</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Completion Message -->
+    <div class="completion-message">
+      <h3>🎉 Selamat Mengerjakan!</h3>
+      <p>Setelah menyelesaikan semua tugas, Anda akan memiliki pemahaman yang kuat tentang pengolahan data dasar. Lanjutkan ke halaman kuis untuk menguji pengetahuan Anda lebih dalam!</p>
+      <a href="kuis.html" class="cta" style="margin-top: 20px; display: inline-block;">Lanjut ke Kuis</a>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 - Pengolahan Data Dasar | Materi Informatika Modern</p>
+    <p>Tugas dirancang untuk mengasah kemampuan praktis pengolahan data</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pengolahan Data Dasar</title>
+  <style>
+    /* General Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      background-color: #0f172a;
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 85% 30%, rgba(30, 41, 59, 0.4) 0%, transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(30, 41, 59, 0.4) 0%, transparent 20%);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 100%);
+      padding: 20px 50px;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 0.8s ease-out;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.8em;
+      color: white;
+      display: flex;
+      align-items: center;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .logo::before {
+      content: "{ }";
+      margin-right: 10px;
+      font-weight: 900;
+      color: #7dd3fc;
+    }
+
+    nav ul {
+      display: flex;
+      list-style-type: none;
+      gap: 25px;
+    }
+
+    nav ul li {
+      position: relative;
+      animation: fadeInUp 1s ease-out;
+      animation-fill-mode: both;
+    }
+
+    nav ul li:nth-child(1) { animation-delay: 0.1s; }
+    nav ul li:nth-child(2) { animation-delay: 0.2s; }
+    nav ul li:nth-child(3) { animation-delay: 0.3s; }
+    nav ul li:nth-child(4) { animation-delay: 0.4s; }
+    nav ul li:nth-child(5) { animation-delay: 0.5s; }
+    nav ul li:nth-child(6) { animation-delay: 0.6s; }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #f1f5f9;
+      font-weight: 600;
+      font-size: 1.05em;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav ul li a:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #7dd3fc, #0ea5e9);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    nav ul li a:hover::after {
+      width: 80%;
+    }
+
+    .cta {
+      background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 100%);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+      transition: all 0.3s ease;
+      animation: pulse 2s infinite;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      background: linear-gradient(90deg, #7c3aed 0%, #4f46e5 100%);
+    }
+
+    /* Home Section */
+    #home {
+      text-align: center;
+      padding: 120px 40px;
+      background: radial-gradient(ellipse at center, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 70%);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    #home::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+        linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+      background-size: 50px 50px;
+      animation: gridMove 20s linear infinite;
+      z-index: -1;
+    }
+
+    #home h1 {
+      font-size: 3em;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #7dd3fc, #0ea5e9, #3b82f6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+      animation: typeWriter 3.5s steps(40, end) forwards, fadeIn 1s ease-in-out;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #7dd3fc;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #home p {
+      font-size: 1.3em;
+      margin-bottom: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #cbd5e1;
+      animation: fadeInUp 2s ease-out;
+    }
+
+    .cta-home {
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2em;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+      animation: bounceIn 1.5s ease-out, pulse 2.5s infinite 2s;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .cta-home::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.6s ease;
+      z-index: -1;
+    }
+
+    .cta-home:hover::before {
+      left: 100%;
+    }
+
+    .cta-home:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.5);
+    }
+
+    /* Data Concepts Showcase */
+    .concepts {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .concept-card {
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: 15px;
+      padding: 30px;
+      width: 280px;
+      text-align: center;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      backdrop-filter: blur(10px);
+      animation: fadeInUp 1s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .concept-card:nth-child(1) { animation-delay: 0.3s; }
+    .concept-card:nth-child(2) { animation-delay: 0.5s; }
+    .concept-card:nth-child(3) { animation-delay: 0.7s; }
+
+    .concept-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(59, 130, 246, 0.5);
+      box-shadow: 0 15px 30px rgba(14, 165, 233, 0.2);
+    }
+
+    .concept-icon {
+      font-size: 3em;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .concept-card h3 {
+      color: #7dd3fc;
+      margin-bottom: 15px;
+      font-size: 1.5em;
+    }
+
+    .concept-card p {
+      color: #cbd5e1;
+      font-size: 1em;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #94a3b8;
+      margin-top: 80px;
+      border-top: 1px solid rgba(59, 130, 246, 0.2);
+      animation: slideUp 1s ease-out;
+    }
+
+    footer p {
+      font-size: 1em;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.3); opacity: 0; }
+      50% { transform: scale(1.05); }
+      70% { transform: scale(0.95); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes typeWriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      #home h1 {
+        font-size: 2.5em;
+        white-space: normal;
+        border-right: none;
+        animation: fadeIn 2s ease-in-out;
+      }
+      
+      nav ul {
+        gap: 15px;
+      }
+      
+      .concepts {
+        gap: 20px;
+      }
+      
+      .concept-card {
+        width: 250px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      
+      #home {
+        padding: 80px 20px;
+      }
+      
+      #home h1 {
+        font-size: 2em;
+      }
+      
+      #home p {
+        font-size: 1.1em;
+      }
+      
+      .concept-card {
+        width: 100%;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Pengolahan Data Dasar</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="konsep.html">Konsep Data</a></li>
+        <li><a href="pengolahan.html">Pengolahan</a></li>
+        <li><a href="visualisasi.html">Visualisasi</a></li>
+        <li><a href="tools.html">Tools</a></li>
+        <li><a href="latihan.html">Latihan</a></li>
+      </ul>
+      <a href="pengolahan.html" class="cta">Mulai Belajar</a>
+    </nav>
+  </header>
+  
+  <section id="home">
+    <h1>Pengolahan Data Dasar</h1>
+    <p>Pelajari fundamental pengolahan data, teknik pengumpulan, pemrosesan, analisis, dan visualisasi data untuk mengambil keputusan berbasis informasi yang akurat.</p>
+    <a href="pengolahan.html" class="cta-home">Jelajahi Materi</a>
+    
+    <div class="concepts">
+      <div class="concept-card">
+        <span class="concept-icon">📊</span>
+        <h3>Koleksi Data</h3>
+        <p>Metode pengumpulan data dari berbagai sumber seperti survei, sensor, database, dan web scraping.</p>
+      </div>
+      
+      <div class="concept-card">
+        <span class="concept-icon">🧹</span>
+        <h3>Pembersihan Data</h3>
+        <p>Teknik identifikasi dan perbaikan data yang tidak akurat, tidak lengkap, atau tidak relevan.</p>
+      </div>
+      
+      <div class="concept-card">
+        <span class="concept-icon">📈</span>
+        <h3>Analisis Data</h3>
+        <p>Penerapan metode statistik dan komputasi untuk menemukan pola, tren, dan insight dari data.</p>
+      </div>
+    </div>
+  </section>
+  
+  <footer>
+    <p>&copy; 2025 - Pengolahan Data Dasar | Materi Informatika Modern</p>
+    <p>Dirancang untuk pembelajaran interaktif dan pengembangan keterampilan data science</p>
+  </footer>
+</body>
+</html>
